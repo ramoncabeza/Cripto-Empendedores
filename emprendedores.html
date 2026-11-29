@@ -489,7 +489,17 @@
   <button id="btn-connect-base" type="button" style="background: linear-gradient(135deg, #FF9500 0%, #F5A102 100%); color: #FFFFFF; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; padding: 14px 32px; border-radius: 8px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);">Conectar su Wallet</button>
   <button id="btn-switch-base" type="button" style="display: none;">Cambiar a Base Mainnet</button>
 
+  <!-- BOTON DESCONNECT WALLET -->
   <p id="base-status">Estado: Desconectado</p>
+  <div id="base-wallet-helper" style="display: none; margin-top: 10px; padding: 10px 12px; border: 1px dashed #475569; border-radius: 8px; font-size: 14px;">
+  <p style="margin: 0 0 8px 0;">¿No tienes una billetera compatible con Base o estás en móvil?</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <a href="https://www.coinbase.com/wallet" target="_blank" rel="noopener noreferrer">Crear / Instalar Coinbase Wallet</a>
+    <a href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer">Instalar MetaMask</a>
+    <a href="https://go.cb-w.com/dapp?cb_url=https%3A%2F%2Fcrypto-business.netlify.app%2F" target="_blank" rel="noopener noreferrer">Abrir en App Coinbase Wallet</a>
+  </div>
+</div>
+
   <p id="rkbz-balance">Saldo RKBZ: —</p>
 
   <p id="guild-eligibility">Estado RKBZ Elite (Guild): Conecta tu wallet para verificar</p>
@@ -758,6 +768,7 @@
   const balanceEl = document.getElementById('rkbz-balance');
   const eligibilityEl = document.getElementById('guild-eligibility');
   const guildActionEl = document.getElementById('guild-action');
+  const baseHelperEl = document.getElementById('base-wallet-helper');
 
   const publicClient = createPublicClient({
     chain: base,
@@ -835,6 +846,9 @@
   async function connectWallet() {
     if (!window.ethereum) {
       statusEl.textContent = 'Estado: No se detectó una billetera EVM (como MetaMask o Coinbase Wallet) en este navegador.';
+    if (baseHelperEl) {
+    baseHelperEl.style.display = 'block';
+  }
       return;
     }
 
